@@ -2,7 +2,7 @@
 
 Proyecto desarrollado con React y Vite para el curso de Desafio Latam.
 
-En este punto del proyecto se completó el hito 6, enfocado en la implementación de Context API para el manejo global del estado del carrito (`CartContext`), además de las mejoras previas en rutas y vistas.
+En este punto del proyecto se completó el hito 7, enfocado en el uso de useParams y userContext.
 
 ## Tecnologías
 
@@ -30,6 +30,8 @@ En este punto del proyecto se completó el hito 6, enfocado en la implementació
 - Vista `NotFound` para rutas no existentes.
 - Uso de enlaces internos con `Link` para evitar recargas de página.
  - Implementación de Context API con `CartContext` para manejar el estado del carrito de compras (agregar, quitar, actualizar cantidades) de forma global.
+- Implementación de useParams para generar layouts dinámicas.
+- Implemntación de userContext para manejar la autentificación de usuario y sus respectivos permisos.
 
 ## Estructura principal
 
