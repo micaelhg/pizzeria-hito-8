@@ -3,58 +3,69 @@ import Nav from "react-bootstrap/Nav";
 import Navbar from "react-bootstrap/Navbar";
 import "./coloresInstitucionales.css";
 import { valorCL } from "../utils/valorCL";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { useContext } from "react";
 import { CartContext } from "../context/CartContext";
+import { UserContext } from "../context/UserContext";
 
 function Nbar() {
-const {getTotal}=useContext(CartContext)
+  const { getTotal } = useContext(CartContext);
+  const {userAuth, logout}=useContext(UserContext);
 
   const total = getTotal();
-  const token = true;
+  const token = userAuth;
+
+  const activeClass =({isActive}, hidden=false)=>
+   `
+  ${isActive ? "text-warning" : "text-white"} text-decoration-none p-1 
+  ${hidden ? "d-none" : ""}
+
+  `;
   return (
     <>
       <Navbar className="red-1" data-bs-theme="dark">
         <Container>
-          <Navbar.Brand href="#home">
+          <Navbar.Brand 
+          as={Link}
+          to={"/home"}
+          >
             <img src="/img/logo.png" alt="logo" width={50} />
           </Navbar.Brand>
-          <Nav className="me-auto fw-bold fs-5 ">
-            <Nav.Link as={Link} to="/home">
+          <Nav className="me-auto fw-bold fs-5">
+            <NavLink  to="/home" className={activeClass}>
               🍕 Home
-            </Nav.Link>
-            <Nav.Link
-            as={Link} to="/profile"
-            className={token == false ? "d-none" : null} //Operador ternario
-            >
+            </NavLink>
+            <NavLink
+            className={activeClass}
+              to="/profile"
+              className={(navData) => activeClass(navData, token == false)}>
               🔓 Profile
-            </Nav.Link>{" "}
-            <Nav.Link
-              href="#Logout"
-              className={token == false ? "d-none" : null}
+            </NavLink>{" "}
+            <NavLink
+            className={activeClass}
+              to="/login"
+              className={(navData) => activeClass(navData, token == false)}
+              onClick={logout}
             >
               🔒 Logout
-            </Nav.Link>
-            <Nav.Link
-              as={Link}
+            </NavLink>
+            <NavLink
+className={activeClass}
               to="/login"
-              className={token == true ? "d-none" : null}
-            >
+              className={(navData) => activeClass(navData, token == true)}>
               🔐 Login
-            </Nav.Link>
-            <Nav.Link
-              as={Link}
-              to="/register"
-              className={token == true ? "d-none" : null}
-            >
+            </NavLink>
+            <NavLink
+className={activeClass}              to="/register"
+              className={(navData) => activeClass(navData, token == true)}>
               🔐 Register
-            </Nav.Link>
+            </NavLink>
           </Nav>
-          <Nav className="fw-bold fs-5 ">
-            <Nav.Link as={Link} to="/cart" className="rounded yellowbg">
+          <div className="fw-bold fs-5  ">
+            <NavLink to="/cart" className=" text-decoration-none rounded yellowbg p-2 text-danger">
               🛒 Total: $ {valorCL(total)}
-            </Nav.Link>
-          </Nav>
+            </NavLink>
+          </div>
         </Container>
       </Navbar>
     </>

@@ -1,10 +1,12 @@
 import { valorCL } from "../utils/valorCL";
 import { useContext } from "react";
 import { CartContext } from "../context/CartContext";
-
+import { UserContext } from "../context/UserContext";
 
 function Cart() {
   const {cart, setCart, getTotal} = useContext(CartContext)
+  const {userAuth}=useContext(UserContext)
+
 
   const disminuirCount = (id) => {
     setCart((prevCart) =>
@@ -75,7 +77,10 @@ function Cart() {
 
         <div className="d-flex justify-content-between align-items-center mt-4">
           <h2 className="h4 mb-0">Total: ${valorCL(getTotal())}</h2>
-          <button type="button" className="btn btn-dark">
+          <button 
+            type="button" 
+            disabled={!userAuth} 
+            className="btn btn-dark">
             Pagar
           </button>
         </div>

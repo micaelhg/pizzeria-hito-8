@@ -3,7 +3,7 @@ import Card from "react-bootstrap/Card";
 import { valorCL } from "../utils/valorCL";
 import { useContext } from "react";
 import { CartContext } from "../context/CartContext";
-
+import { Link } from "react-router";
 
 
 const cardPizza = ({ id, nombre, precio, ingredientes, img_url }) => {
@@ -56,7 +56,7 @@ const cardPizza = ({ id, nombre, precio, ingredientes, img_url }) => {
             <hr></hr>
             <Card.Title>Precio ${valorCL(precio)}</Card.Title>
             <div className="d-flex justify-content-between">
-              <Button variant="outline-secondary">Ver más 👀</Button>
+             <Link to={`/pizza/${id}`} className="btn btn-light border-dark" >Ver más 👀</Link>
               <Button variant="dark" onClick={() => agregaPizza(id)}>
                 Añadir 🛒
               </Button>

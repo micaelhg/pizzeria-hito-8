@@ -4,7 +4,7 @@ export const CartContext = createContext();
 
 const CartProvider = ({ children }) => {
     //Crea variable que almacena array de pizzas por comprar
-    const [ cart, setCart] = useState([]); //Aqui no se que poner como estado inicial.
+    const [ cart, setCart] = useState([]); 
     console.log("cartContext render", { cart });
 
     //Calcula y retorna el valor actual del carrito
