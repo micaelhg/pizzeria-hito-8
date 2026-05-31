@@ -4,7 +4,7 @@ import NavBar from "./components/NavBar";
 import Home from "./pages/Home";
 import Footer from "./components/Footer";
 import Register from "./pages/Register";
-import Login from "./pages/Login";
+import LoginPage from "./pages/LoginPage";
 import Cart from "./pages/Cart";
 import Pizza from "./pages/Pizza";
 import Profile from "./pages/profile";
@@ -23,13 +23,13 @@ function App() {
             <Route path="/" element={<Home />}></Route>
             <Route path="/home" element={<Home />}></Route>
             <Route path="/register" element={<Register />}></Route>
-            <Route path="/login" element={<Login />}></Route>
+            <Route path="/login" element={<LoginPage />}></Route>
             <Route path="/cart" element={<Cart />}></Route>
             <Route path="/pizza/:idPizza" element={<Pizza />}></Route>
             <Route path="/profile" element={userAuth?<Profile />:<Navigate to="/login" />}></Route>
             <Route path="*" element={<NotFound />}></Route>
           </Routes>
-          <Footer></Footer>
+          <Footer className="d-flex align-items-end"></Footer>
         </div>
     </>
   );

@@ -1,7 +1,21 @@
-import { useState } from "react";
+import { useState, useContext, useEffect } from "react";
+import { UserContext } from "../context/UserContext";
 
 function Profile() {
-  const [email] = useState("micorreo@gmail.com");
+  const [email, setEmail] = useState("");
+
+  const {logout, obtenerPerfil} = useContext(UserContext)
+
+
+  useEffect(() => {
+    const cargarPerfil = async () => {
+      const data = await obtenerPerfil();
+      setEmail(data.email);
+    };
+
+    cargarPerfil();
+  }, []);
+
 
   return (
     <div className="container-fluid my-5">
@@ -16,7 +30,7 @@ function Profile() {
           <p className="fw-bold mb-0">{email}</p>
         </div>
 
-        <button type="button" className="btn btn-danger w-100">
+        <button type="button" className="btn btn-danger w-100" onClick={logout}>
           Cerrar Sesión
         </button>
       </div>

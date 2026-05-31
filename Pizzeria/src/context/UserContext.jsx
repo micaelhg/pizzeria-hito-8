@@ -8,13 +8,13 @@ devolverán un token JWT y un email que debes almacenar sus respectivos estados.
 export const UserContext = createContext();
 
 function UserProvider({ children }) {
-  const [userAuth, setUserAuth] = useState(null);
-
+  const [userAuth, setUserAuth] = useState(Boolean(localStorage.getItem("token"))); //Estado inicializado segun estado de del token en memoria
   const navigate = useNavigate();
 
-  //metodo de login
+  //metodo de login :::::::::::::::::::::::::::::::::::::::::::
   const login = async (e, email, password) => {
-    console.log("Inicio login");
+    try {
+      console.log("Inicio login");
       e.preventDefault(); //impide la accion automatica del navegador
       const response = await fetch("http://localhost:5001/api/auth/login", {
         method: "POST",
@@ -30,17 +30,24 @@ function UserProvider({ children }) {
       const data = await response.json();
       console.log("respuesta guardada en data");
 
-      if (!data.error) {
-        localStorage.setItem("token", data.token);
-        console.log("token guardado en localstore");
-        setUserAuth(true);
-        console.log("Usuario autenticado");
-        navigate("/");
+      if (!response.ok || data.error) {
+        throw new Error(data.error || `HTTP ${response.status}`);
       }
+
+      localStorage.setItem("token", data.token);
+      console.log("token guardado en localstore");
+      setUserAuth(true);
+      console.log("Usuario autenticado");
+      navigate("/");
+    } catch (error) {
+      console.error("Error en login:", error.message);
+    }
     };
 
+  //Metodo register :::::::::::::::::::::::::::::::::::::::::::
   const register = async (e, email, password) => {
-    console.log("Inicio registro");
+    try {
+      console.log("Inicio registro");
       e.preventDefault(); //impide la accion automatica del navegador
       const response = await fetch("http://localhost:5001/api/auth/register", {
         method: "POST",
@@ -52,14 +59,20 @@ function UserProvider({ children }) {
           password,
         }),
       });
-          const data = await response.json();
+      const data = await response.json();
 
-      if (!data.error) {
-        navigate("/login");
+      if (!response.ok || data.error) {
+        throw new Error(data.error || `HTTP ${response.status}`);
       }
+
+      navigate("/login");
+    } catch (error) {
+      console.error("Error en register:", error.message);
+    }
     };
 
 
+    //Metodo logout:::::::::::::::::::::::::::::::::::::::::::
   const logout = () => {
     localStorage.removeItem("token"); // elimina el token
     console.log("token eliminado");
@@ -70,25 +83,35 @@ function UserProvider({ children }) {
     navigate("/login"); // redirige al login
   };
 
-  const obtenerPerfil = async (e) => {
-    const token = localStorage.getItem("token");
 
-    const response = await fetch("http://localhost:5001/api/auth/me", {
-      method: "GET",
-      headers: {
-        authorization: `Bearer ${token}`,
-        accept: "application/json",
-      },
-    });
+  //Metodo ObetenerPerfl :::::::::::::::::::::::::::::::::::::::::::
+    const obtenerPerfil = async (e) => {
+      try {
+        console.log("Entra al metodo obtenerPerfil")
+        const token = localStorage.getItem("token");  //Toma el token de la memoria local
 
-    const data = await response.json();
+        const response = await fetch("http://localhost:5001/api/auth/me", {
+          method: "GET",
+          headers: {
+            authorization: `Bearer ${token}`,
+            accept: "application/json",
+          },
+        });
 
-    if (!response.ok) {
-      throw new Error(data.error || `HTTP ${response.status}`);
-    }
+        const data = await response.json();
 
-    return data;
-  };
+        if (!response.ok) {
+          throw new Error(data.error || `HTTP ${response.status}`);
+        }
+
+        console.log(data);
+        return data;
+      } catch (error) {
+        console.error("Error al obtener perfil:", error.message);
+      }
+    };
+
+
 
   const valueProvider = { userAuth, logout, login, register, obtenerPerfil};
   return (

@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
+import { UserContext } from "../context/UserContext";
 
 function validPasword(password){
   let valid = false
@@ -18,14 +19,26 @@ function validarInputs(email, password) {
   return valid
 }
 
-function Login() {
+function LoginPage() {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
+
+  const {login} = useContext(UserContext)
+
+  const handleSubmit=(e)=>{
+    if (validarInputs(email, password)) {
+      login(e, email, password)
+    } else {
+      e.preventDefault();
+      alert("Error al validar datos o hay datos faltantes");
+    }
+  }
+
   return (
     <div className="container-fluid m-4">
       <div className="card shadow p-4 mx-auto w-50">
         <h2 className="text-center mb-4">Iniciar Sesion</h2>
-        <form action="#" method="post">
+        <form onSubmit={handleSubmit}>
           <div className="mb-3">
             <p>Ingresa tu correo</p>
             <input
@@ -55,13 +68,8 @@ function Login() {
           </div>
 
           <button
-            type="button"
+            type="submit"
             className="btn btn-primary w-100"
-            onClick={()=>
-              validarInputs(email, password) ?
-                alert("Exito al iniciar sesión")
-                : alert("Correo o contraseña invalidos") 
-            }
           >
             Ingresar 
           </button>
@@ -71,4 +79,4 @@ function Login() {
   );
 }
 
-export default Login;
+export default LoginPage;
