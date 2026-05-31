@@ -6,7 +6,7 @@ import "./footerStyle.css"
 function Footer() {
   return (
     <>
-      <div className="red-1 p-2 footer">
+      <div className="red-1 p-2 ">
         <p className="text-white fs-6 text-center">
           © 2026 - PizzaNova - Todos los derechos reservados
         </p>

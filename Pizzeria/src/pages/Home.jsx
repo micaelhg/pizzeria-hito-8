@@ -10,7 +10,7 @@ function Home() {
     //llamada a API
     try {
       const obtenerPizzas = async () => {
-        const res = await fetch("http://127.0.0.1:5000/api/pizzas");
+        const res = await fetch("http://127.0.0.1:5001/api/pizzas");
 
         const data = await res.json();
         setPizzas(data);
@@ -35,7 +35,7 @@ function Home() {
 
   return (
     <>
-      <div>
+      <div className="pb-5">
         <Header></Header>
         <div className="m-5 d-flex flex-wrap justify-content-center gap-5">
           {allCards}

@@ -13,7 +13,7 @@ function Pizza() {
     //llamada a API
     try {
       const obtenerPizza = async () => {
-        const res = await fetch(`http://127.0.0.1:5000/api/pizzas/${idPizza}`);
+        const res = await fetch(`http://127.0.0.1:5001/api/pizzas/${idPizza}`);
 
         const data = await res.json();
         setPizza(data); //Carga el objeto pizza
