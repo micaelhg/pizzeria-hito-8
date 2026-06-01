@@ -76,23 +76,22 @@ npm run dev
 
 ## Estado actual
 
-La navegación principal del proyecto se encuentra configurada en `App.jsx` mediante `Routes` y `Route`. Se agregó `CartContext` para centralizar el estado del carrito y `UserContext` para manejar la autenticación desde un solo lugar. Actualmente se cuenta con las siguientes rutas:
+La navegación principal del proyecto se encuentra configurada en `App.jsx` mediante `Routes` y `Route`. El proyecto ya integra `CartContext` y `UserContext` para manejar el carrito y la autenticación de forma global. Actualmente se cuenta con las siguientes rutas:
 
 - `/` y `/home`: vista principal `Home`.
 - `/register`: formulario de registro.
 - `/login`: formulario de inicio de sesión.
 - `/cart`: vista del carrito.
 - `/pizza/p001`: vista de detalle de pizza.
-- `/profile`: vista de perfil de usuario protegida.
+- `/profile`: vista de perfil de usuario protegida con sesión activa.
 - `*`: vista `NotFound` para páginas no existentes.
 
-El componente `NavBar` utiliza enlaces internos para navegar hacia las rutas principales del proyecto. Además, muestra enlaces condicionales según el estado de autenticación, permitiendo alternar entre opciones de usuario autenticado (`Profile`, `Logout`) y usuario no autenticado (`Login`, `Register`).
+El componente `NavBar` utiliza enlaces internos para navegar hacia las rutas principales del proyecto y muestra opciones condicionales según el estado de autenticación: `Profile` y `Logout` cuando hay sesión iniciada, `Login` y `Register` cuando no la hay.
 
-El backend local consume los endpoints:
+El flujo de autenticación consume `POST /api/auth/login`, `POST /api/auth/register` y `GET /api/auth/me`, guardando el token en `localStorage` y consultando el perfil del usuario desde el backend.
 
-- `POST /api/auth/login`
-- `POST /api/auth/register`
-- `GET /api/auth/me`
+El backend local también consume el endpoint de pizzas:
+
 - `GET /api/pizzas`
 
 Para visualizar correctamente los datos consumidos desde la API, la API local se ejecutó en:
