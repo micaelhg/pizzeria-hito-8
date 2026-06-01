@@ -26,11 +26,28 @@ function Cart() {
     );
   };
 
+ const hacerPedido = async ()=>{
+  try {
+    const res = await fetch ("http://localhost:5001/api/checkouts",{
+      method: "POST",
+      headers: {
+        "content-type":"application/json",
+        Authorization: `Bearer ${localStorage.getItem("token")}`
+      },
+      body: JSON.stringify({})
+    });
 
-  //Funcion que que calcula. total
-  /* function calculaTotal() {
-    return cart.reduce((acc, item) => acc + item.price * item.count, 0);
-  } */
+    if (!res.ok){
+      const error = await redirect.json();
+      throw new Error(error.error || "Error desconociedo");
+    }
+
+    const data = await res.json();
+    alert("Haz realizado tu pedido con exito!")
+  } catch (err) {
+    console.error("Ups! Error al hacer pedido:", err);
+  }
+ }
 
   return (
     <div className="container m-4">
@@ -80,8 +97,9 @@ function Cart() {
           <button 
             type="button" 
             disabled={!userAuth} 
-            className="btn btn-dark">
-            Pagar
+            className="btn btn-dark"
+            onClick={hacerPedido}>
+            Hacer Pedido
           </button>
         </div>
       </div>
