@@ -2,7 +2,7 @@
 
 Proyecto desarrollado con React y Vite para el curso de Desafio Latam.
 
-En este punto del proyecto se completó el hito 7, enfocado en el uso de useParams y userContext.
+Este repositorio corresponde al hito final del proyecto, con consumo de API, autenticación de usuarios, perfil protegido y manejo global del carrito mediante Context API.
 
 ## Tecnologías
 
@@ -22,16 +22,18 @@ En este punto del proyecto se completó el hito 7, enfocado en el uso de usePara
 - Botones para aumentar y disminuir la cantidad de cada ítem del carrito.
 - Cálculo del total de la compra.
 - Consumo de API para obtener el listado de pizzas.
-- Nueva vista de detalle de pizza consumiendo el endpoint de una pizza específica.
+- Vista de detalle de pizza consumiendo el endpoint de una pizza específica.
 - Renderizado dinámico de ingredientes con `map`.
 - Implementación de rutas con React Router.
 - Navegación entre páginas desde el componente `NavBar`.
-- Nueva vista `Profile` para mostrar información del usuario.
+- Vista `Profile` para mostrar información del usuario autenticado.
 - Vista `NotFound` para rutas no existentes.
 - Uso de enlaces internos con `Link` para evitar recargas de página.
- - Implementación de Context API con `CartContext` para manejar el estado del carrito de compras (agregar, quitar, actualizar cantidades) de forma global.
-- Implementación de useParams para generar layouts dinámicas.
-- Implemntación de userContext para manejar la autentificación de usuario y sus respectivos permisos.
+- Implementación de Context API con `CartContext` para manejar el estado del carrito de compras de forma global.
+- Implementación de `useParams` para generar vistas dinámicas.
+- Implementación de `UserContext` para login, registro, logout y obtención del perfil.
+- Rutas protegidas para acceder a `Profile` solo con sesión iniciada.
+- Navbar con enlaces condicionales según el estado de autenticación.
 
 ## Estructura principal
 
@@ -42,14 +44,21 @@ src/
     Footer.jsx
     Header.jsx
     NavBar.jsx
+    coloresInstitucionales.css
+    footerStyle.css
+    header.css
+    logstatus.css
   pages/
     Cart.jsx
     Home.jsx
-    Login.jsx
+    LoginPage.jsx
     NotFound.jsx
     Pizza.jsx
     profile.jsx
     Register.jsx
+  context/
+    CartContext.jsx
+    UserContext.jsx
   utils/
     pizzas.js
     validoRegister.js
@@ -67,17 +76,24 @@ npm run dev
 
 ## Estado actual
 
-La navegación principal del proyecto se encuentra configurada en `App.jsx` mediante `Routes` y `Route`. Se agregó `CartContext` usando Context API para centralizar el estado del carrito y facilitar su acceso desde cualquier componente. Actualmente se cuenta con las siguientes rutas:
+La navegación principal del proyecto se encuentra configurada en `App.jsx` mediante `Routes` y `Route`. Se agregó `CartContext` para centralizar el estado del carrito y `UserContext` para manejar la autenticación desde un solo lugar. Actualmente se cuenta con las siguientes rutas:
 
 - `/` y `/home`: vista principal `Home`.
 - `/register`: formulario de registro.
 - `/login`: formulario de inicio de sesión.
 - `/cart`: vista del carrito.
 - `/pizza/p001`: vista de detalle de pizza.
-- `/profile`: vista de perfil de usuario.
+- `/profile`: vista de perfil de usuario protegida.
 - `*`: vista `NotFound` para páginas no existentes.
 
-El componente `NavBar` utiliza enlaces internos para navegar hacia las rutas principales del proyecto. Además, muestra enlaces condicionales según el valor de `token`, permitiendo alternar entre opciones de usuario autenticado (`Profile`, `Logout`) y usuario no autenticado (`Login`, `Register`).
+El componente `NavBar` utiliza enlaces internos para navegar hacia las rutas principales del proyecto. Además, muestra enlaces condicionales según el estado de autenticación, permitiendo alternar entre opciones de usuario autenticado (`Profile`, `Logout`) y usuario no autenticado (`Login`, `Register`).
+
+El backend local consume los endpoints:
+
+- `POST /api/auth/login`
+- `POST /api/auth/register`
+- `GET /api/auth/me`
+- `GET /api/pizzas`
 
 Para visualizar correctamente los datos consumidos desde la API, la API local se ejecutó en:
 
